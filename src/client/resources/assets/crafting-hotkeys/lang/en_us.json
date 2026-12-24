@@ -1,0 +1,21 @@
+{
+  "key.category.crafting-hotkeys.main": "Crafting Hotkeys",
+  "key.crafting-hotkeys.open_menu": "Open Crafting Hotkeys Menu",
+  "screen.crafting-hotkeys.title": "Crafting Hotkeys",
+  "screen.crafting-hotkeys.search": "Search Recipes",
+  "screen.crafting-hotkeys.search_hint": "Search items...",
+  "screen.crafting-hotkeys.filter.all": "All Recipes",
+  "screen.crafting-hotkeys.filter.bound": "Bound Only",
+  "screen.crafting-hotkeys.assign": "Assign Hotkey",
+  "screen.crafting-hotkeys.press_key": "Press a key (Esc cancels)...",
+  "screen.crafting-hotkeys.clear": "Clear",
+  "screen.crafting-hotkeys.no_world": "Join a world to browse unlocked crafting recipes.",
+  "screen.crafting-hotkeys.no_selection": "Select a recipe from the list to preview and assign a hotkey.",
+  "screen.crafting-hotkeys.ingredients_ok": "All ingredients available in inventory",
+  "screen.crafting-hotkeys.ingredients_missing": "Missing ingredients:",
+  "button.crafting-hotkeys.open": "Hotkeys",
+  "message.crafting-hotkeys.placed": "Placed recipe: %s",
+  "message.crafting-hotkeys.missing": "Missing: %s",
+  "message.crafting-hotkeys.recipe_unavailable": "Recipe is not unlocked in this world.",
+  "message.crafting-hotkeys.requires_table": "%s requires a 3x3 Crafting Table."
+}

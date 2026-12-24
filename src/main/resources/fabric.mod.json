@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "crafting-hotkeys",
+	"version": "${version}",
+	"name": "Crafting Hotkeys",
+	"description": "Save your favourite crafting recipes and craft them with a single keypress!",
+	"authors": [
+		"programmeracid"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"com.programmeracid.craftinghotkeys.CraftingHotkeys"
+		],
+		"client": [
+			"com.programmeracid.craftinghotkeys.CraftingHotkeysClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "crafting-hotkeys.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

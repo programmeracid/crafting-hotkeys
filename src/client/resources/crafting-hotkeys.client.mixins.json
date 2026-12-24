@@ -1,0 +1,10 @@
+{
+	"required": true,
+	"package": "com.programmeracid.craftinghotkeys.mixin.client",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
