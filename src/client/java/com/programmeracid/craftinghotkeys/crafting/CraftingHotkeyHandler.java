@@ -58,16 +58,13 @@ public final class CraftingHotkeyHandler {
 			}
 
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> handleKeyPress(client, s, event));
-			ScreenEvents.afterExtract(screen).register((s, graphics) ->
+			ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, tickDelta) ->
 					renderStatusOverlay(client, s, graphics)
 			);
 		});
 	}
 
 	private static boolean handleKeyPress(Minecraft client, Screen screen, KeyEvent event) {
-		if (event.repeat()) {
-			return true;
-		}
 		if (screen.getFocused() instanceof EditBox) {
 			return true;
 		}

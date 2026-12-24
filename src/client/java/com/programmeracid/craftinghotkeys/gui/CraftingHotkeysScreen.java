@@ -224,18 +224,18 @@ public class CraftingHotkeysScreen extends Screen {
 				|| keyCode == InputConstants.KEY_RCONTROL
 				|| keyCode == InputConstants.KEY_LALT
 				|| keyCode == InputConstants.KEY_RALT
-				|| keyCode == InputConstants.KEY_LGUI
-				|| keyCode == InputConstants.KEY_RGUI;
+				|| keyCode == 343 // GLFW_KEY_LEFT_SUPER
+				|| keyCode == 347; // GLFW_KEY_RIGHT_SUPER
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics) {
-		super.extractRenderState(graphics);
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickDelta) {
+		super.extractRenderState(graphics, mouseX, mouseY, tickDelta);
 		graphics.centeredText(this.font, this.title, this.width / 2, 10, 0xFFFFFFFF);
-		renderDetailPanel(graphics);
+		renderDetailPanel(graphics, mouseX, mouseY);
 	}
 
-	private void renderDetailPanel(GuiGraphicsExtractor graphics) {
+	private void renderDetailPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		int panelTop = LIST_TOP;
 		int panelBottom = this.height - BOTTOM_MARGIN;
 		graphics.fill(this.detailX - 4, panelTop, this.detailX + this.detailWidth + 4, panelBottom, 0x66000000);
@@ -247,9 +247,6 @@ public class CraftingHotkeysScreen extends Screen {
 			graphics.textWithWordWrap(this.font, msg, this.detailX + 8, panelTop + 16, this.detailWidth - 16, 0xFFAAAAAA);
 			return;
 		}
-
-		int mouseX = graphics.mouseX();
-		int mouseY = graphics.mouseY();
 
 		// Result header
 		ItemStack result = this.selectedRecipe.resultStack();
@@ -381,7 +378,7 @@ public class CraftingHotkeysScreen extends Screen {
 
 		@Override
 		public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-			if (event.isLeftMouse()) {
+			if (event.button() == 0) {
 				CraftingHotkeysScreen.this.recipeList.setSelected(this);
 				CraftingHotkeysScreen.this.selectRecipe(this.info);
 				return true;
@@ -390,7 +387,7 @@ public class CraftingHotkeysScreen extends Screen {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float tickDelta) {
 			int x = getContentX();
 			int y = getContentY();
 			int w = getContentWidth();
